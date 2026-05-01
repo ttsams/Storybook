@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var viewModel = StoryViewModel()
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            StoryPageView(viewModel: viewModel)
+            PageControls(viewModel: viewModel)
         }
-        .padding()
+        .navigationTitle("StoryBook")
     }
 }
 
